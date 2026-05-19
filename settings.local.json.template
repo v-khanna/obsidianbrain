@@ -1,0 +1,30 @@
+{
+  "_comment": "Template for ~/.claude/settings.local.json (or your project's .claude/settings.local.json). Copy the hooks block into your existing settings.local.json, or use this whole file as a starting point. Replace $HOME with your actual home dir if your settings file doesn't expand env vars.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/brain-session-start.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/brain-stop-nudge.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "env": {
+    "BRAIN_DIR": "$HOME/Brain"
+  }
+}
