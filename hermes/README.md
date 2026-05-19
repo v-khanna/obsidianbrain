@@ -2,7 +2,7 @@
 
 Hermes is a small agent that runs on a VPS, clones your obsidianbrain repo, and answers Telegram DMs with read/write access to the vault. Lets you query your vault from your phone and drop quick captures into `_Inbox/` without opening Obsidian.
 
-**Status:** the production version lives in a separate private repo (Vir's specific VPS, Telegram bot token, etc. are tangled with it). This `hermes/` directory documents the pattern so you can build your own. A reference implementation may land at `v-khanna/hermes` in the future.
+**Status:** the production version is kept private (the author's specific VPS, Telegram bot token, etc. are tangled with it). This `hermes/` directory documents the pattern so you can build your own. A reference implementation may land at `v-khanna/hermes` in the future.
 
 ## What it does
 
@@ -29,7 +29,7 @@ Phone → Telegram DM
 
 ## Required infra
 
-- A VPS with shell access (Vir uses IONOS — anything with persistent storage works)
+- A VPS with shell access (IONOS, Hetzner, DigitalOcean — anything with persistent storage works)
 - A Telegram bot token (create via @BotFather)
 - Git push access to your obsidianbrain repo (SSH key on the VPS)
 - Obsidian Git plugin in your local Obsidian, set to auto-pull on startup + every 5 min
