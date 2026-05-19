@@ -1,0 +1,49 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Obsidian per-user / cache state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/graph.json
+.obsidian/hotkeys.json
+.obsidian/appearance.json
+.obsidian/canvas.json
+.obsidian/bookmarks.json
+.obsidian/types.json
+.obsidian/templates.json
+.obsidian/daily-notes.json
+.obsidian/periodic-notes.json
+.obsidian/cache
+.obsidian/plugins/
+
+# Smart Connections embeddings + cache
+.smart-env/
+.smart-connections/
+
+# Dataview index cache
+.obsidian/dataview/
+
+# Sync / lock files
+.obsidian.vimrc.bak
+*.lock
+
+# Local-only Claude settings (use settings.local.json.template)
+.claude/settings.local.json
+
+# Graphify build output
+_Claude/graphify-out/
+
+# Granola sync state (per-user)
+_System/granola-sync-state.json
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
