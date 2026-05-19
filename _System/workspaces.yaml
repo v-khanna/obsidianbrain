@@ -1,0 +1,54 @@
+# Workspace registry — single source of truth for skill routing.
+#
+# Used by: meetings-sync, brain-triage, brain-file, brain-lint, brain-record.
+# Maintained by: brain-triage and brain-record update this when they discover
+#                a new workspace. You (or Claude) can also edit it directly.
+#
+# Schema per entry:
+#   folder:    path under the vault root (relative or absolute)
+#   keywords:  case-insensitive substrings that route content here (titles, filenames, body)
+#   people:    emails or names tied to this workspace (supports `*@domain` wildcards)
+#   status:    active | cold | archived
+#   meetings:  where meeting notes for this workspace land (defaults to {folder}/meetings/)
+#   aliases:   other names this workspace goes by (for fuzzy matching)
+#   notes:     free-form context for Claude
+#
+# Routing precedence: most specific match wins. Score = keyword hits + people hits.
+# Conflict resolution: if a title hits multiple workspaces, fall back to _Inbox/ for triage.
+# Archived workspaces never receive auto-filed content (protects consolidated catalogs).
+
+# === EXAMPLES — replace with your own ===
+
+# example_work:
+#   folder: Work/
+#   meetings: Work/meetings/
+#   keywords: [project-name, client-name, internal tool name]
+#   people:
+#     - "*@yourcompany.com"
+#     - colleague@partner.com
+#   aliases: [Work AI, Internal]
+#   status: active
+#   notes: |
+#     Day-job workspace. Keyword and people hits route here.
+
+# example_project:
+#   folder: Projects/example-project/
+#   meetings: _Inbox/meetings/
+#   keywords: [example-project, exproj, side project name]
+#   people: []
+#   aliases: []
+#   status: active
+#   notes: |
+#     Side project. Time-bound. Move to Archive/ when done.
+
+# === FALLBACK ===
+
+inbox:
+  folder: _Inbox/
+  meetings: _Inbox/meetings/
+  keywords: []
+  people: []
+  aliases: []
+  status: active
+  notes: |
+    Default destination when no workspace matches. Triage from here via /brain-triage.
